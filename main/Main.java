@@ -13,9 +13,8 @@ public class Main {
     public static String giveHint(int number, int guess){
         //If statements/logic for guesses
         if (number == guess){
-            return "You guessed it right!!";
+            return "Right";
         }
-
         if (guess >= (number - 10) && guess <= (number + 10)){
             return "Hot";
         } else {
@@ -27,18 +26,23 @@ public class Main {
         //Make the random number secret (no output) and informs the user
         //if their answer is right.
         int secretNumber = getRandomNumber();
+        int userGuess;
+        String hint;
+
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter a number between 1 and 100: ");
-        int userGuess = scanner.nextInt();
+        while (true) {
+            System.out.print("Enter a number between 1 and 100: ");
+            userGuess = scanner.nextInt();
+            hint = giveHint(secretNumber, userGuess);
 
-        String hint = giveHint(secretNumber, userGuess);
-        if(hint.equals("Right")){
-            System.out.println("You guessed the number right!!");
-        } else {
-            System.out.println(hint);
+            if (hint.equals("Right")) {
+                System.out.println("You guessed the number right!");
+                break; // exits loop
+            } else {
+                System.out.println(hint); // loops again
+            }
         }
-
         scanner.close();
     }
 
